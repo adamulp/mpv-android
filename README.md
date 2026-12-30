@@ -1,8 +1,10 @@
 # mpv for Android: Fork with bookmarks
 
-This is a fork. Most of the project's code is the same here as in the original, but not all of the docs have been updated. Fork build not available on Playstore/Fdroid Links. Compiles with changes on amd64 for the arm64 target, but more testing is needed.
+This is a fork. Most of the project's code is the same here as in the original, but not all of the docs have been updated. Fork build not available on Playstore/Fdroid Links. Compiles with changes on amd64 for the arm64 target, but more testing is needed:
 
-[![Build Status](https://github.com/mpv-android/mpv-android/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/mpv-android/mpv-android/actions/workflows/build.yml)
+https://github.com/adamulp/mpv-android/releases
+
+# README copy from original repo
 
 mpv-android is a video player for Android based on [libmpv](https://github.com/mpv-player/mpv).
 
