@@ -209,6 +209,8 @@
     <string name="scaler_param2">Param 2</string>
     <string name="interpolation_switch">Enable interpolation</string>
     <string name="interpolation_video_sync">Video sync</string>
+    <string name="pref_use_legacy_file_picker_title">Use Legacy File Picker</string>
+	<string name="pref_use_legacy_file_picker_summary">Use the built-in file picker instead of the Android document tree.</string>
 
     <!-- File picker -->
     <string name="nnf_name">Name</string>
