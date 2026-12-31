@@ -61,5 +61,12 @@
         android:key="new_intent_replace"
         android:summary="@string/pref_new_intent_replace_summary"
         android:title="@string/pref_new_intent_replace_title" />
+        
+    <SwitchPreferenceCompat
+        android:key="use_legacy_file_picker"
+        android:title="@string/pref_use_legacy_file_picker_title"
+        android:summary="@string/pref_use_legacy_file_picker_summary"
+        android:defaultValue="true"
+        app:iconSpaceReserved="false" />
 
 </PreferenceScreen>

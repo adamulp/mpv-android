@@ -83,13 +83,20 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         Utils.handleInsetsAsPadding(binding.root)
         refreshBookmarkGrid()
         
-		binding.docBtn.setOnClickListener {
-            try {
-                documentTreeOpener.launch(null)
-            } catch (e: ActivityNotFoundException) {
-                // Android TV doesn't come with a document picker and certain versions just throw
-                // instead of handling this gracefully
-                binding.docBtn.isEnabled = false
+		binding.filepickerBtn.setOnClickListener {
+            val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
+            val useLegacy = prefs.getBoolean("use_legacy_file_picker", true)
+            if (useLegacy) {
+                val i = Intent(context, FilePickerActivity::class.java)
+                i.putExtra("skip", FilePickerActivity.FILE_PICKER)
+                i.putExtra("allow_dir", true)
+                filePickerLauncher.launch(i)
+            } else {
+                try {
+                    documentTreeOpener.launch(null)
+                } catch (e: ActivityNotFoundException) {
+                    binding.filepickerBtn.isEnabled = false
+                }
             }
         }
 
@@ -112,12 +119,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
 			}
 		}
 		
-        binding.filepickerBtn.setOnClickListener {
-            val i = Intent(context, FilePickerActivity::class.java)
-            i.putExtra("skip", FilePickerActivity.FILE_PICKER)
-            i.putExtra("allow_dir", true)
-            filePickerLauncher.launch(i)
-        }
+
         binding.settingsBtn.setOnClickListener {
             startActivity(Intent(context, PreferenceActivity::class.java))
         }
